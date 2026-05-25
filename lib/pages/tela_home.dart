@@ -1,3 +1,6 @@
+import 'tela_metas.dart';
+import 'tela_config.dart';
+import 'tela_fav.dart';
 import 'package:flutter/material.dart';
 import '../widgets/card_icone.dart';
 import 'tela_perfil.dart';
@@ -60,13 +63,15 @@ class _TelaHomeState extends State<TelaHome> {
               ),
             ),
             CardIcone(
-              icone: Icons.person,
-              titulo: 'Perfil',
-              descricao: 'Veja as informações do usuário.',
+              icone: Icons.track_changes,
+              titulo: 'Metas',
+              descricao: 'Veja suas metas.',
               textoBotao: 'Ver perfil',
-              cor: Colors.blue,
+              cor: const Color.fromARGB(255, 243, 181, 99),
               onPressed: () {
-                mudarMensagem('Você clicou em Perfil');
+                mudarMensagem('Você clicou em Metas');
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => TelaMetas()));
               },
             ),
             CardIcone(
@@ -76,7 +81,8 @@ class _TelaHomeState extends State<TelaHome> {
               textoBotao: 'Configurar',
               cor: Colors.green,
               onPressed: () {
-                mudarMensagem('Você clicou em Configurações');
+                 Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => TelaConfig()));
               },
             ),
             CardIcone(
@@ -86,7 +92,8 @@ class _TelaHomeState extends State<TelaHome> {
               textoBotao: 'Abrir',
               cor: Colors.red,
               onPressed: () {
-                mudarMensagem('Você clicou em Favoritos');
+               Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => TelaFav()));
               },
             ),
             CardIcone(
