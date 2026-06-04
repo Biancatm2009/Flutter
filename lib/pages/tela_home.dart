@@ -1,121 +1,82 @@
-import 'tela_metas.dart';
-import 'tela_config.dart';
-import 'tela_fav.dart';
 import 'package:flutter/material.dart';
-import '../widgets/card_icone.dart';
-import 'tela_perfil.dart';
+import "package:atividade4/pages/tela_login.dart";
 
-class TelaHome extends StatefulWidget {
-  const TelaHome({super.key});
+class TelaHome extends StatefulWidget{
+    const TelaHome({super.key});
 
-  @override
-  State<TelaHome> createState() => _TelaHomeState();
+    @override
+  State<StatefulWidget> createState() => _TelaHome();
 }
 
-class _TelaHomeState extends State<TelaHome> {
-  String mensagem = 'Clique em um botão para ver a mensagem';
-
-  void mudarMensagem(String novaMensagem) {
-    setState(() {
-      mensagem = novaMensagem;
-    });
-  }
+class _TelaHome extends State<TelaHome>{
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Meu App de Ícones'),
-        centerTitle: true,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const Text(
-              'Bem-vindo ao aplicativo!',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Escolha uma das opções abaixo:',
-              style: TextStyle(
-                fontSize: 16,
-              ),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(12),
-              margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                mensagem,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            CardIcone(
-              icone: Icons.track_changes,
-              titulo: 'Metas',
-              descricao: 'Veja suas metas.',
-              textoBotao: 'Ver perfil',
-              cor: const Color.fromARGB(255, 243, 181, 99),
-              onPressed: () {
-                mudarMensagem('Você clicou em Metas');
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => TelaMetas()));
-              },
-            ),
-            CardIcone(
-              icone: Icons.settings,
-              titulo: 'Configurações',
-              descricao: 'Altere as preferências do aplicativo.',
-              textoBotao: 'Configurar',
-              cor: Colors.green,
-              onPressed: () {
-                 Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => TelaConfig()));
-              },
-            ),
-            CardIcone(
-              icone: Icons.favorite,
-              titulo: 'Favoritos',
-              descricao: 'Veja seus itens favoritos.',
-              textoBotao: 'Abrir',
-              cor: Colors.red,
-              onPressed: () {
-               Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => TelaFav()));
-              },
-            ),
-            CardIcone(
-              icone: Icons.fit_screen,
-              titulo: 'Perfil',
-              descricao: 'Veja as informações do usuário.',
-              textoBotao: 'Ver perfil',
-              cor: Colors.blue,
-              onPressed: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => TelaPerfil()));
-              },
-            ),
-          ],
+   return Scaffold(
+    appBar: AppBar(
+      backgroundColor: Color.fromARGB(255, 238, 247, 171),
+      title: const Text(
+        "Tela Principal",
+        style: TextStyle(
+          color: Color.fromARGB(255, 34, 2, 0),
+          fontWeight: FontWeight.bold,
+          fontFamily: "Noto Sans",
         ),
+        ),
+    ),
+
+    body:  Center(
+      child: Padding(
+        padding: EdgeInsets.all(20),
+        child:Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [Icon(
+            Icons.home,
+            size: 80,
+            color: Color.fromARGB(255, 0, 50, 126),
+          ),
+
+           SizedBox(height: 20),
+
+      Text(
+        "Bem-vindo à tela principal!",
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: Color.fromARGB(207, 0, 69, 166),
+        ),
+         ),   
+
+         SizedBox(height: 3),
+
+         Text(
+          "Login realizado com sucesso",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 16,
+            color: Color.fromARGB(255, 1, 64, 70),
+          ),
+         ),
+
+          SizedBox(height: 20),
+
+SizedBox(
+          width: 160,
+          child:
+            ElevatedButton.icon(onPressed: (){
+              Navigator.push(context, 
+                        MaterialPageRoute(builder: (context) => const TelaLogin(),
+                        ),
+                      );
+            }, label: const Text("Sair"),
+            icon: const Icon(Icons.exit_to_app),
+            ),
+      )
+        ], 
+       ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          mudarMensagem('Você clicou no botão flutuante');
-        },
-        child: const Icon(Icons.add),
-      ),
-    );
+    ),
+   );
   }
-}
+} 
